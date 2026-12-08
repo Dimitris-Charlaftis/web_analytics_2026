@@ -1,0 +1,5 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": { "allowJs": true, "checkJs": true, "strict": false, "noEmit": true, "lib": ["ESNext", "DOM"] },
+  "include": ["App.js", "MapPreview*.js", "nearby.js", "index.js", "web.d.ts"]
+}
