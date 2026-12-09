@@ -10,7 +10,6 @@ Install Node.js 24 and Expo Go. Connect your phone and computer to the same Wi-F
 
 ```sh
 cd Matchspot
-npm ci
 npm run demo
 ```
 
