@@ -254,7 +254,14 @@ function MatchspotSession({ onProfileDeleted }) {
   const pickOpt = (id) => {
     if (quest.multi) update('presetName', '');
     update('ans', previous => {
-      if (!quest.multi) return { ...previous, [quest.id]: id };
+      if (!quest.multi) {
+        // Tapping the selected option again clears the answer.
+        if (previous[quest.id] === id) {
+          const { [quest.id]: _removed, ...rest } = previous;
+          return rest;
+        }
+        return { ...previous, [quest.id]: id };
+      }
       const selected = previous[quest.id] || [];
       const next = selected.includes(id) ? selected.filter(value => value !== id) : [...selected, id];
       return { ...previous, [quest.id]: next };
